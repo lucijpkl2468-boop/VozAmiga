@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>VozAmiga</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #fff8e1;
+    }
+
+    .tela { display: none; padding: 20px; }
+    .ativa { display: block; }
+
+    .topo {
+      margin-bottom: 20px;
+    }
+
+    .botao {
+      width: 120px;
+      height: 120px;
+      margin: 10px;
+      background-color: white;
+      border: 2px solid #007bff;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .botao:hover {
+      transform: scale(1.05);
+    }
+
+    .botao img {
+      width: 100%;
+      height: 80%;
+      object-fit: cover;
+    }
+
+    .legenda {
+      background: #007bff;
+      color: white;
+      padding: 5px;
+      font-weight: bold;
+    }
+
+    button, input[type="color"], input[type="text"] {
+      margin: 5px;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #007bff;
+    }
+
+    #salvarBtn { background-color: #007bff; color: white; }
+    #voltarBtn { background-color: #ff9800; color: white; }
+
+    h1, h2 {
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela da prancheta -->
+  <div id="telaPrancheta" class="tela ativa">
+    <div class="topo">
+      <h1>🗣️ VozAmiga</h1>
+      <button onclick="abrirPersonalizar()">Personalizar</button>
+    </div>
+
+    <div id="prancheta">
+      <button class="botao" id="botao1" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/5063095/pexels-photo-5063095.jpeg" alt="Oi">
+        <div class="legenda">Oi</div>
+      </button>
+
+      <button class="botao" id="botao2" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/255527/pexels-photo-255527.jpeg" alt="Eu quero">
+        <div class="legenda">Eu quero</div>
+      </button>
+
+      <button class="botao" id="botao3" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/40784/drops-of-water-water-nature-liquid-40784.jpeg" alt="Água">
+        <div class="legenda">Água</div>
+      </button>
+
+      <button class="botao" id="botao4" onclick="falar(this)">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" alt="Feliz">
+        <div class="legenda">Estou feliz</div>
+      </button>
+
+      <button class="botao" id="botao5" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/4830653/pexels-photo-4830653.jpeg" alt="Não quero">
+        <div class="legenda">Eu não quero</div>
+      </button>
+
+      <button class="botao" id="botao6" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/256657/pexels-photo-256657.jpeg" alt="Triste">
+        <div class="legenda">Estou triste</div>
+      </button>
+
+      <button class="botao" id="botao7" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/3812721/pexels-photo-3812721.jpeg" alt="Irritado">
+        <div class="legenda">Estou irritado</div>
+      </button>
+
+      <button class="botao" id="botao8" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/8346921/pexels-photo-8346921.jpeg" alt="Não entendi">
+        <div class="legenda">Não entendi</div>
+      </button>
+
+      <button class="botao" id="botao9" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/1153370/pexels-photo-1153370.jpeg" alt="Comer">
+        <div class="legenda">Comer</div>
+      </button>
+
+      <button class="botao" id="botao10" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/1925536/pexels-photo-1925536.jpeg" alt="Estudar">
+        <div class="legenda">Estudar</div>
+      </button>
+
+      <button class="botao" id="botao11" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/4194865/pexels-photo-4194865.jpeg" alt="Banho">
+        <div class="legenda">Tomar banho</div>
+      </button>
+
+      <button class="botao" id="botao12" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/1472856/pexels-photo-1472856.jpeg" alt="Ler">
+        <div class="legenda">Ler</div>
+      </button>
+
+      <button class="botao" id="botao13" onclick="falar(this)">
+        <img src="https://images.pexels.com/photos/7156357/pexels-photo-7156357.jpeg" alt="Brincar">
+        <div class="legenda">Brincar</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tela de personalização -->
+  <div id="telaPersonalizar" class="tela">
+    <h2>🎨 Personalizar prancheta</h2>
+
+    <label>Cor de fundo:</label>
+    <input type="color" id="corFundo"><br>
+
+    <div id="legendasContainer"></div>
+
+    <button id="salvarBtn">Salvar configurações</button>
+    <button id="voltarBtn" onclick="voltarPrancheta()">Voltar sem salvar</button>
+  </div>
+
+  <script>
+    // Fala
+    function falar(botao) {
+      const texto = botao.querySelector('.legenda').innerText;
+      const utter = new SpeechSynthesisUtterance(texto);
+      utter.lang = "pt-BR";
+      window.speechSynthesis.cancel(); 
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Alternar telas
+    function abrirPersonalizar() {
+      document.getElementById("telaPrancheta").classList.remove("ativa");
+      document.getElementById("telaPersonalizar").classList.add("ativa");
+      gerarCamposLegendas();
+    }
+
+    function voltarPrancheta() {
+      document.getElementById("telaPersonalizar").classList.remove("ativa");
+      document.getElementById("telaPrancheta").classList.add("ativa");
+    }
+
+    // Gerar campos de texto para cada legenda
+    function gerarCamposLegendas() {
+      const container = document.getElementById("legendasContainer");
+      container.innerHTML = "";
+      document.querySelectorAll(".botao .legenda").forEach((el, i) => {
+        container.innerHTML += `
+          <label>Legenda do botão ${i+1}:</label>
+          <input type="text" id="legenda${i+1}" value="${el.innerText}"><br>
+        `;
+      });
+    }
+
+    // Salvar alterações
+    document.getElementById("salvarBtn").addEventListener("click", () => {
+      const cor = document.getElementById("corFundo").value;
+      localStorage.setItem("corFundo", cor);
+
+      document.querySelectorAll(".botao .legenda").forEach((el, i) => {
+        const novoTexto = document.getElementById(`legenda${i+1}`).value;
+        localStorage.setItem(`legenda${i+1}`, novoTexto);
+      });
+
+      aplicarConfiguracoes();
+      voltarPrancheta();
+    });
+
+    // Aplicar alterações
+    function aplicarConfiguracoes() {
+      const cor = localStorage.getItem("corFundo");
+      if (cor) document.body.style.backgroundColor = cor;
+
+      document.querySelectorAll(".botao .legenda").forEach((el, i) => {
+        const texto = localStorage.getItem(`legenda${i+1}`);
+        if (texto) el.innerText = texto;
+      });
+    }
+
+    window.addEventListener("load", aplicarConfiguracoes);
+  </script>
+</body>
+</html>
